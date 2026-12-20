@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SMVM Development Group</title>
+  <meta name="description" content="Independent software, games, and native tooling from Germany. Development team for Isles of Wealth." />
+  <meta property="og:title" content="SMVM Development Group" />
+  <meta property="og:description" content="Independent software, games, and native tooling from Germany." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://smvm-development-group.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('smvm-theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SMVM Development Group Home">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="4" fill="currentColor" />
+          <path d="M5.5 16.5v-9h2.4L12 13.1l4.1-5.6h2.4v9h-2.3v-5.3L12 16.7l-4.2-5.5v5.3H5.5Z" fill="var(--bg)" />
+          <rect x="5.5" y="18.2" width="13" height="1.4" fill="var(--accent)" />
+        </svg>
+        <span class="brand-name">SMVM<span class="brand-sub"> Dev Group</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#work" data-i18n="nav.work">Projects</a>
+        <a href="#focus" data-i18n="nav.focus">Engineering</a>
+        <a href="#team" data-i18n="nav.team">Team</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="ctrl-btn" id="langToggle" type="button" aria-label="Toggle language">DE</button>
+        <button class="ctrl-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+        </button>
+        <a class="btn-outline" href="https://github.com/SMVM-Development-Group" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Germany · Independent Development Group</span></p>
+          <h1 data-i18n="hero.title">Software, games, and native tools built without clutter.</h1>
+          <p class="lead" data-i18n="hero.lead">
+            SMVM Development Group is a small team of three developers building desktop utilities, Unity games, and low-level C++ and Rust applications — including our main team project, <em>Isles of Wealth</em>.
+          </p>
+          <div class="hero-cta">
+            <a class="btn-primary" href="#work" data-i18n="hero.ctaPrimary">Selected work</a>
+            <a class="btn-ghost" href="https://github.com/orgs/SMVM-Development-Group/repositories" target="_blank" rel="noopener" data-i18n="hero.ctaSecondary">Browse all repositories →</a>
+          </div>
+        </div>
+
+        <aside class="ledger" aria-label="Organization summary">
+          <div class="ledger-row">
+            <span class="ledger-key" data-i18n="ledger.org">Organization</span>
+            <span class="ledger-val">SMVM-Development-Group</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key" data-i18n="ledger.flagship">Main project</span>
+            <span class="ledger-val">Isles of Wealth</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key" data-i18n="ledger.location">Location</span>
+            <span class="ledger-val" data-i18n="ledger.locationVal">Germany</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key" data-i18n="ledger.team">Developers</span>
+            <span class="ledger-val mono">03</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key" data-i18n="ledger.publicRepos">Public repos</span>
+            <span class="ledger-val mono" id="statPublicRepos">—</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key" data-i18n="ledger.languages">Core stack</span>
+            <span class="ledger-val mono">C# · C++ · Rust</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index mono">01 / <span data-i18n="work.kicker">PROJECTS</span></p>
+            <h2 data-i18n="work.title">Selected repositories</h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn is-active" data-filter="all" type="button" data-i18n="filter.all">All</button>
+            <button class="filter-btn" data-filter="csharp" type="button">C#</button>
+            <button class="filter-btn" data-filter="cpp" type="button">C++</button>
+            <button class="filter-btn" data-filter="game" type="button" data-i18n="filter.games">Games</button>
+          </div>
+        </div>
+
+        <div class="project-list" id="projectList">
+          <noscript>
+            <p>Please visit <a href="https://github.com/SMVM-Development-Group">github.com/SMVM-Development-Group</a> to view all repositories.</p>
+          </noscript>
+        </div>
+
+        <p class="section-note" data-i18n="work.note">
+          In addition to public repositories, the group maintains private internal projects — including active Rust development in <code>BetterNodes</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="focus">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index mono">02 / <span data-i18n="focus.kicker">DISCIPLINES</span></p>
+            <h2 data-i18n="focus.title">What we build</h2>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar">
+            <span class="pillar-num mono">01</span>
+            <h3 data-i18n="pillar1.title">Desktop Software</h3>
+            <p data-i18n="pillar1.desc">Native Windows applications built with C#, WPF, and .NET 8 — focused on responsive UI, system telemetry, and clean packaging.</p>
+            <p class="pillar-meta mono">C# · WPF · .NET 8 · Inno Setup</p>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar-num mono">02</span>
+            <h3 data-i18n="pillar2.title">Games &amp; Simulation</h3>
+            <p data-i18n="pillar2.desc">2D economy mechanics and game prototypes in Unity, alongside our ongoing collaborative title <em>Isles of Wealth</em>.</p>
+            <p class="pillar-meta mono">Unity · C# · Game Systems</p>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar-num mono">03</span>
+            <h3 data-i18n="pillar3.title">Native &amp; Systems Code</h3>
+            <p data-i18n="pillar3.desc">Performance-sensitive tooling in modern C++ and Rust — including DirectX rendering, ImGui interfaces, and cross-platform builds.</p>
+            <p class="pillar-meta mono">C++20 · Rust · CMake · ImGui</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index mono">03 / <span data-i18n="team.kicker">PEOPLE</span></p>
+            <h2 data-i18n="team.title">Team</h2>
+          </div>
+        </div>
+
+        <div class="team-grid">
+          <a class="member-card" href="https://github.com/GlutenfreierKeks" target="_blank" rel="noopener">
+            <img src="https://github.com/GlutenfreierKeks.png?size=160" width="56" height="56" alt="GlutenfreierKeks avatar" loading="lazy" />
+            <div class="member-info">
+              <strong>GlutenfreierKeks</strong>
+              <span class="mono">@GlutenfreierKeks</span>
+            </div>
+            <span class="member-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="member-card" href="https://github.com/Michael-020708" target="_blank" rel="noopener">
+            <img src="https://github.com/Michael-020708.png?size=160" width="56" height="56" alt="Michael-020708 avatar" loading="lazy" />
+            <div class="member-info">
+              <strong>Michael-020708</strong>
+              <span class="mono">@Michael-020708</span>
+            </div>
+            <span class="member-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="member-card" href="https://github.com/Simon170309" target="_blank" rel="noopener">
+            <img src="https://github.com/Simon170309.png?size=160" width="56" height="56" alt="Simon170309 avatar" loading="lazy" />
+            <div class="member-info">
+              <strong>Simon170309</strong>
+              <span class="mono">@Simon170309</span>
+            </div>
+            <span class="member-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>SMVM Development Group</strong>
+        <span class="muted">· <span data-i18n="footer.origin">Germany</span></span>
+      </div>
+      <div class="footer-right">
+        <a href="https://github.com/SMVM-Development-Group" target="_blank" rel="noopener">GitHub Organization</a>
+        <a href="https://github.com/orgs/SMVM-Development-Group/repositories" target="_blank" rel="noopener" data-i18n="footer.repos">Repositories</a>
+        <span class="muted mono">© 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
